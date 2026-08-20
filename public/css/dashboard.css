@@ -1,0 +1,215 @@
+/* ============================================================
+   KON-BOLA? — Dashboard
+   ============================================================ */
+
+.dashboard-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left, rgba(124,92,252,0.06) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* ── Nav ─────────────────────────────────────────────────────── */
+.dash-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(13,13,20,0.8);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.dash-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px 6px 8px;
+  font-size: 0.875rem;
+  color: var(--text2);
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* ── Main ────────────────────────────────────────────────────── */
+.dash-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.dash-welcome {
+  margin-bottom: 40px;
+}
+
+.dash-welcome h1 {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.dash-welcome p {
+  color: var(--text2);
+}
+
+/* ── Action Buttons ──────────────────────────────────────────── */
+.dash-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.action-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.action-card:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px var(--accent-glow);
+}
+
+.action-icon {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.action-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.action-desc {
+  font-size: 0.85rem;
+  color: var(--text2);
+}
+
+/* ── Rooms Section ───────────────────────────────────────────── */
+.dash-section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+}
+
+.rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.room-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  transition: all 0.15s;
+  gap: 12px;
+}
+.room-item:hover { border-color: var(--accent2); background: var(--surface2); }
+
+.room-item-info { flex: 1; min-width: 0; }
+
+.room-item-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room-item-code {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.rooms-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text3);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.rooms-empty .empty-icon { font-size: 2rem; margin-bottom: 8px; }
+.rooms-empty p { font-size: 0.9rem; }
+
+/* ── Create/Join Modal overrides ─────────────────────────────── */
+.room-created-display {
+  text-align: center;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.room-code-big {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent2);
+  margin: 8px 0 4px;
+}
+
+.room-name-label {
+  font-size: 0.85rem;
+  color: var(--text3);
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .dash-nav { padding: 14px 20px; }
+  .dash-main { padding: 32px 20px; }
+  .dash-welcome h1 { font-size: 1.6rem; }
+  .dash-actions { grid-template-columns: 1fr; }
+}

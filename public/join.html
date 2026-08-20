@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Room — KON-BOLA?</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at center, rgba(124,92,252,0.08) 0%, transparent 70%),
+        var(--bg);
+    }
+    .join-box {
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+    .join-logo { font-size: 1.4rem; margin-bottom: 32px; display: block; }
+    .join-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow);
+    }
+    .join-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .join-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .join-sub { color: var(--text2); font-size: 0.9rem; margin-bottom: 24px; }
+    .join-code-display {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent2);
+      margin: 16px 0 24px;
+    }
+    .join-login-note {
+      background: rgba(124,92,252,0.08);
+      border: 1px solid rgba(124,92,252,0.2);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--text2);
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="join-box">
+    <a href="/" class="logo join-logo">KON-BOLA?</a>
+
+    <div class="join-card" id="join-card">
+      <div class="join-icon">🔮</div>
+      <div class="join-title" id="join-title">Loading...</div>
+      <div class="join-sub" id="join-sub"></div>
+      <div id="join-content"></div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const code = window.location.pathname.split('/join/')[1]?.toUpperCase();
+      if (!code) {
+        document.getElementById('join-title').textContent = 'Invalid link';
+        document.getElementById('join-sub').textContent = 'This invite link is not valid.';
+        return;
+      }
+
+      const session = getStoredSession();
+
+      if (!session) {
+        // Not logged in — ask to login
+        document.getElementById('join-title').textContent = 'Login required';
+        document.getElementById('join-sub').textContent = 'Please log in to join this room.';
+        document.getElementById('join-content').innerHTML = `
+          <div class="join-login-note">You need an account to join a KON-BOLA? room.</div>
+          <a href="/login?next=/join/${code}" class="btn btn-primary btn-full">Log in</a>
+          <div style="margin-top:10px;text-align:center;">
+            <a href="/signup?next=/join/${code}" style="color:var(--text2);font-size:0.875rem;">Create an account instead</a>
+          </div>
+        `;
+        return;
+      }
+
+      // Logged in — show join prompt
+      document.getElementById('join-title').textContent = 'Join this room?';
+      document.getElementById('join-sub').textContent = 'You are about to join:';
+      document.getElementById('join-content').innerHTML = `
+        <div class="join-code-display">${code}</div>
+        <button class="btn btn-primary btn-full" id="join-btn">Join room →</button>
+        <div style="margin-top:10px;">
+          <a href="/dashboard" style="color:var(--text2);font-size:0.875rem;">← Back to dashboard</a>
+        </div>
+      `;
+
+      document.getElementById('join-btn').addEventListener('click', async () => {
+        const btn = document.getElementById('join-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Joining...';
+
+        try {
+          const data = await api('POST', `/api/rooms/${code}/join`);
+          window.location.href = `/room/${code}`;
+        } catch (err) {
+          document.getElementById('join-title').textContent = 'Cannot join';
+          document.getElementById('join-sub').textContent = err.message || 'Room not found or no longer active.';
+          document.getElementById('join-content').innerHTML = `
+            <a href="/dashboard" class="btn btn-secondary btn-full" style="margin-top:16px;">← Back to dashboard</a>
+          `;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

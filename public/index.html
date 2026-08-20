@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KON-BOLA? — Talk freely. Stay anonymous.</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <style>
+    .landing {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(124,92,252,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(167,139,250,0.07) 0%, transparent 50%),
+        var(--bg);
+    }
+    .landing-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+    }
+    .landing-nav-links { display: flex; gap: 10px; }
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124,92,252,0.1);
+      border: 1px solid rgba(124,92,252,0.25);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      color: var(--accent2);
+      margin-bottom: 24px;
+      letter-spacing: 0.03em;
+    }
+    .hero-logo {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .hero-tagline {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: var(--text2);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .hero-tagline strong { color: var(--text); }
+    .hero-sub {
+      font-size: 0.9rem;
+      color: var(--text3);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      max-width: 440px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 60px;
+    }
+    .hero-buttons .btn { padding: 12px 28px; font-size: 1rem; }
+    .how-it-works {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 680px;
+    }
+    .how-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: left;
+    }
+    .how-num {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .how-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .how-desc { font-size: 0.8rem; color: var(--text2); line-height: 1.4; }
+    .privacy-note {
+      margin-top: 32px;
+      padding: 12px 20px;
+      background: rgba(124,92,252,0.06);
+      border: 1px solid rgba(124,92,252,0.15);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--text3);
+      text-align: center;
+      max-width: 480px;
+    }
+    .landing-footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--text3);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      .landing-nav { padding: 16px 20px; }
+      .how-it-works { grid-template-columns: 1fr; max-width: 320px; }
+      .hero { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing">
+    <nav class="landing-nav">
+      <span class="logo">KON-BOLA?</span>
+      <div class="landing-nav-links">
+        <a href="/login" class="btn btn-ghost btn-sm">Log in</a>
+        <a href="/signup" class="btn btn-primary btn-sm">Sign up</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-badge">🔮 Pseudonymous chat</div>
+      <div class="hero-logo">KON-BOLA?</div>
+      <p class="hero-tagline">
+        <strong>Talk freely.</strong> Stay anonymous.
+      </p>
+      <p class="hero-sub">
+        Create a private room. Invite your friends. Start talking — no one in the room knows who you really are.
+      </p>
+      <div class="hero-buttons">
+        <a href="/signup" class="btn btn-primary">Create a room</a>
+        <a href="/login" class="btn btn-secondary">Join a room</a>
+      </div>
+
+      <div class="how-it-works">
+        <div class="how-item">
+          <div class="how-num">01</div>
+          <div class="how-title">Create a room</div>
+          <div class="how-desc">Get a shareable code in seconds. Name your room or keep it untitled.</div>
+        </div>
+        <div class="how-item">
+          <div class="how-num">02</div>
+          <div class="how-title">Share the link</div>
+          <div class="how-desc">Send the invite to your friends. They log in and join with one click.</div>
+        </div>
+        <div class="how-item">
+          <div class="how-num">03</div>
+          <div class="how-title">Chat anonymously</div>
+          <div class="how-desc">Everyone gets a random alias. Accounts exist — identities stay hidden.</div>
+        </div>
+      </div>
+
+      <div class="privacy-note">
+        🔒 Your real identity is hidden from other room participants. The server associates accounts with activity but never reveals it to others.
+      </div>
+    </div>
+
+    <footer class="landing-footer">
+      KON-BOLA? &nbsp;·&nbsp; Pseudonymous chat, not absolute anonymity.
+    </footer>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/auth.js"></script>
+  <script>
+    // If already logged in, go to dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = getStoredSession();
+      if (session) window.location.href = '/dashboard';
+    });
+  </script>
+</body>
+</html>

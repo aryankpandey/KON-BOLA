@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up — KON-BOLA?</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-header">
+      <a href="/" class="logo">KON-BOLA?</a>
+      <p class="auth-tagline">Talk freely. Stay anonymous.</p>
+    </div>
+
+    <div class="auth-card">
+      <h1 class="auth-title">Create account</h1>
+      <p class="auth-subtitle">Your real identity stays hidden from other participants.</p>
+
+      <div id="auth-error" class="auth-error hidden"></div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          class="input"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="input"
+          placeholder="At least 8 characters"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password-confirm">Confirm password</label>
+        <input
+          type="password"
+          id="password-confirm"
+          class="input"
+          placeholder="Repeat your password"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <button id="signup-btn" class="btn btn-primary btn-full" style="margin-top:8px;">
+        Create account
+      </button>
+
+      <div class="auth-switch">
+        Already have an account? <a href="/login">Log in</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = getStoredSession();
+      if (session) { window.location.href = '/dashboard'; return; }
+
+      const signupBtn = document.getElementById('signup-btn');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const confirmInput = document.getElementById('password-confirm');
+      const errorBox = document.getElementById('auth-error');
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.remove('hidden');
+      }
+
+      async function handleSignup() {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        const confirm = confirmInput.value;
+
+        if (!email || !password || !confirm) {
+          showError('All fields are required.');
+          return;
+        }
+        if (password.length < 8) {
+          showError('Password must be at least 8 characters.');
+          return;
+        }
+        if (password !== confirm) {
+          showError('Passwords do not match.');
+          return;
+        }
+
+        signupBtn.disabled = true;
+        signupBtn.innerHTML = '<span class="spinner"></span> Creating account...';
+        errorBox.classList.add('hidden');
+
+        try {
+          const result = await signUp(email, password);
+          if (result.error) {
+            showError(result.error);
+          } else {
+            showToast('Account created! Logging you in...', 'success');
+            setTimeout(() => { window.location.href = '/dashboard'; }, 1000);
+          }
+        } finally {
+          signupBtn.disabled = false;
+          signupBtn.textContent = 'Create account';
+        }
+      }
+
+      signupBtn.addEventListener('click', handleSignup);
+      confirmInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleSignup(); });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — KON-BOLA?</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Nav -->
+  <nav class="dash-nav">
+    <span class="logo">KON-BOLA?</span>
+    <div class="dash-nav-right">
+      <div class="user-pill">
+        <div class="user-avatar" id="user-avatar">?</div>
+        <span id="user-email" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;"></span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Log out</button>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="dash-main">
+    <div class="dash-welcome">
+      <h1>Welcome back 👋</h1>
+      <p class="text-muted">Create a room or join one with a code.</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="dash-actions">
+      <button class="action-card" id="create-room-btn">
+        <div class="action-icon">✦</div>
+        <div class="action-title">Create Room</div>
+        <div class="action-desc">Start a new anonymous chat and get an invite code.</div>
+      </button>
+      <button class="action-card" id="join-room-btn">
+        <div class="action-icon">→</div>
+        <div class="action-title">Join Room</div>
+        <div class="action-desc">Enter a code to join a friend's room.</div>
+      </button>
+    </div>
+
+    <!-- Your Rooms -->
+    <div class="dash-section-title">Your Rooms</div>
+    <div id="rooms-list" class="rooms-list">
+      <div class="rooms-empty">
+        <div class="empty-icon">💬</div>
+        <p>No rooms yet. Create one to get started.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Create Room Modal ────────────────────────────────────── -->
+  <div id="create-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <!-- Step 1: Name input -->
+      <div id="create-step-1">
+        <h2 class="modal-title">Create a room</h2>
+        <p class="modal-subtitle">Choose a name or leave it blank.</p>
+        <div class="input-group">
+          <label for="room-name-input">Room name <span style="color:var(--text3)">(optional)</span></label>
+          <input type="text" id="room-name-input" class="input" placeholder="e.g. College Chaos" maxlength="60" />
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn btn-ghost" id="create-cancel-btn" style="flex:1">Cancel</button>
+          <button class="btn btn-primary" id="create-submit-btn" style="flex:2">Create room</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Room created -->
+      <div id="create-step-2" class="hidden">
+        <h2 class="modal-title">Room created 🎉</h2>
+        <p class="modal-subtitle">Share the code with your friends.</p>
+        <div class="room-created-display">
+          <div class="room-name-label" id="created-room-name"></div>
+          <div class="room-code-big" id="created-room-code"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary btn-full" id="copy-code-btn">📋 Copy code</button>
+          <button class="btn btn-secondary btn-full" id="copy-link-btn">🔗 Copy invite link</button>
+          <button class="btn btn-primary btn-full" id="enter-room-btn">Enter room →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Join Room Modal ──────────────────────────────────────── -->
+  <div id="join-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 class="modal-title">Join a room</h2>
+      <p class="modal-subtitle">Enter the 6-character room code.</p>
+      <div id="join-error" class="auth-error hidden" style="margin-bottom:12px;"></div>
+      <div class="input-group">
+        <label for="join-code-input">Room code</label>
+        <input
+          type="text"
+          id="join-code-input"
+          class="input font-mono"
+          placeholder="K8X4P2"
+          maxlength="6"
+          style="text-transform:uppercase;letter-spacing:0.1em;font-size:1.1rem;"
+        />
+      </div>
+      <div class="flex gap-8 mt-8">
+        <button class="btn btn-ghost" id="join-cancel-btn" style="flex:1">Cancel</button>
+        <button class="btn btn-primary" id="join-submit-btn" style="flex:2">Join room</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
