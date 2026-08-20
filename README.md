@@ -1,5 +1,10 @@
 # KON-BOLA? 🔮
 
+---
+<img width="1917" height="908" alt="Screenshot 2026-08-20 210833" src="https://github.com/user-attachments/assets/6ff9fa50-b835-4574-abe8-cd5c49d43853" />
+
+---
+
 **Talk freely. Stay anonymous.**
 
 KON-BOLA? is a pseudonymous realtime chat application. Users log in with real accounts, but inside chat rooms everyone appears as a randomly-assigned alias like `Anonymous #A7F2`. Your real identity is hidden from other participants — the server knows who you are, but the room doesn't.
